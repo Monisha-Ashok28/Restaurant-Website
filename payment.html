@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+::-webkit-scrollbar{
+    display: none;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #F5EBDD;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: #B89C65;
+   
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 140px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    padding: 20px;
+    
+}
+.nav-links .active{
+    color: black;
+}
+
+/* Main Header */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: rgba(210,197,179,1);
+}
+
+.logo h2 {
+    color: #34302b;
+    font-size: 1.5rem;
+    margin-bottom: -7px;
+}
+strong{
+    color: #B89C65;
+    font-weight: 600;
+}
+
+.logo span {
+    font-size: 12px;
+    color: white;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    width: 60%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-box button {
+    padding: 10px 25px;
+    border: none;
+    background-color: white;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+}
+.icon-link {
+  text-decoration: none;    
+  color: #B89C65;            
+  font-size: 24px;
+}
+.icon {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  background-color: #d4c7b2; 
+  gap: 20px;
+}
+
+.icon i {
+  color: #B89C65; 
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+}
+.icon img{
+    margin-left: 30px;
+    width: 52px;
+    height: 52px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+.main-container {
+  width: 100%;
+}
+
+/* HEADER */
+.page-header {
+  background: #ffffff;
+}
+
+.page-header h2 {
+  font-size: 22px;
+  background-color: #B89C65;
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+/* PAYMENT SECTION */
+.payment-container {
+  display: flex;
+  height: calc(100vh - 80px);
+}
+
+/* LEFT IMAGE */
+.payment-image {
+  width: 500px;
+}
+
+.payment-image img {
+  width: 500px;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* RIGHT CONTENT */
+.payment-content {
+  width: 100%;
+  padding: 40px;
+  background: white;
+}
+.payment-header {
+    width: 230px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Dropdown */
+  .dropdown {
+    width: 150px;
+    border-top: none;
+    display: none;
+  }
+
+  .dropdown.show {
+    display: block;
+  }
+
+  .option {
+    padding: 12px;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: #c9a45c;
+  }
+
+  /* Card Form */
+  .card-form {
+    margin-top: 30px;
+    margin-left: 20px;
+    padding: 20px;
+    width: 900px;
+    height: 400px;
+    border: 1px solid #c9a45c;
+    display: none;  
+    margin: 40px; 
+  }
+
+  .card-form.show {
+    display: block; 
+  }
+
+  .row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+  }
+  label{
+    margin: 20px;
+  }
+
+  .input {
+    width: 350px;
+    padding: 10px 30px;
+    border: 1px solid #B89C65;
+    border-radius: 5px;
+    margin: 20px;
+  }
+  .hidden {
+  display: none;
+}
+.proceed{
+    background-color: #B89C65;
+    color: white;
+    padding: 12px 30px;
+    text-align: end;
+    border: none;
+    border-radius: 5px;
+    margin-left: 700px;
+    cursor: pointer;
+}
+.success-text {
+  display: none;
+  text-align: center;
+  background: #f6ecdd;
+}
+
+.check-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #c9a45c;
+  color: white;
+  font-size: 40px;
+  line-height: 80px;
+  margin: 0 auto 20px;
+}
+.success-text,
+.success-image {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+  background: #f6ecdd;
+  width: 100%;
+  line-height: 2;
+}
+.success-text h2 {
+  margin-bottom: 10px;
+}
+
+.email, .strong {
+  margin-top: 60px;
+}
+.strong{
+    color: black;
+    margin-top: 30px;
+}
+
+/* SUCCESS IMAGE */
+.img {
+  width: 100%;
+}
+
+.imag{
+  width: 100%;
+  height: auto;
+  margin-left: -30px;
+  margin-right: -30px;
+  margin-bottom: -30px;
+
+}
+
+/* Heart Icon */
+.heart {
+  font-size: 24px;
+  color: #B89C65;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: transform 0.2s ease;
+}
+
+/* Footer */
+.footer {
+    background: #b69a5b;
+    padding: 30px 90px;
+    color: white;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-columns div {
+    min-width: 180px;
+}
+
+.footer h4 {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer a {
+    display: block;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 6px;
+    text-decoration: none;
+}
+hr{
+    margin-top: 30px;
+}
+
+.restaurants {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 70px;
+}
+
+/* Bottom Bar */
+.bottom-bar {
+    background: rgba(46, 46, 46, 1);
+    color: white;
+    display: absolute;
+    text-align: center;
+    padding: 30px;
+}
+
+.social img {
+    margin-top: 30px;
+    gap: 20px;
+}
+.contact i{
+    color: black;
+}
+.contact{
+    font-size: 13px;
+    text-align: justify;
+    margin-top: -90px;
+    margin-right: 20px;
+    justify-items: flex-end;
+}
+@media (max-width: 768px) {
+
+  /* NAVIGATION */
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* HEADER */
+  .main-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .logo h2 {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .logo span {
+    display: block;
+    text-align: center;
+  }
+
+  /* SEARCH BOX */
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .search-box button {
+    padding: 10px 18px;
+  }
+
+  /* ICON BAR */
+  .icon {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .icon i,
+  .icon img {
+    margin-left: 0;
+  }
+
+  /* PAYMENT LAYOUT */
+  .payment-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* LEFT IMAGE */
+  .payment-image {
+    width: 100%;
+    height: 220px;
+  }
+
+  .payment-image img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* RIGHT CONTENT */
+  .payment-content {
+    padding: 20px;
+  }
+
+  /* DROPDOWN HEADER */
+  .payment-header {
+    width: 100%;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  /* CARD FORM */
+  .card-form {
+    width: 100%;
+    height: auto;
+    margin: 20px 0;
+    padding: 15px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  label {
+    margin: 10px 0;
+  }
+
+  .input {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+  }
+
+  /* PROCEED BUTTON */
+  .proceed {
+    width: 100%;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  /* SUCCESS TEXT / IMAGE */
+  .success-text,
+  .success-image {
+    padding: 40px 20px;
+  }
+
+  .imag {
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 30px 20px;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .footer h4 {
+    font-size: 1rem;
+  }
+
+  .footer a {
+    font-size: 13px;
+  }
+
+  /* RESTAURANTS GRID */
+  .restaurants {
+    grid-template-columns: 1fr;
+    font-size: 12px;
+  }
+
+  /* CONTACT */
+  .contact {
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    padding: 20px;
+    font-size: 13px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+     <!-- Top Navigation Bar -->
+<header class="top-bar">
+    <nav class="nav-links">
+        <a href="registration.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="blogs.html">Blog</a>
+        <a href="about us.html">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="help.html">Help</a>
+    </nav>
+
+<!-- Main Header -->
+<section class="main-header">
+    <div class="logo">
+        <h2><strong>Book</strong>mytable</h2>
+        <span>Never wait for your meal</span>
+    </div>
+   <div class="search-box">
+        <input type="text" placeholder="Search">
+        <button><img src="search.png" width="24px"> </button>
+    </div>
+    <div class="icon">
+    <i style='font-size:24px ; color: #B89C65;' class='far' >&#xf0f3;</i>
+    <i class='fas'><a href="contact.html" class="icon-link">&#xf590;</a></i>
+    <a href="wishlist.html" class="icon-link"><i class="heart far fa-heart"></i></a>
+    <img src="loginicon.jpg" alt="icon">
+    </div>
+</section>
+</header>
+    
+
+   <div class="main-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h2>Payment Selection</h2>
+  </div>
+
+  <!-- PAYMENT SECTION -->
+  <div class="payment-container" id="paymentContainer">
+
+    <!-- LEFT IMAGE -->
+    <div class="payment-image">
+      <img src="payment.jpg" alt="Payment Image">
+    </div>
+
+    <!-- RIGHT PAYMENT CONTENT -->
+    <div class="payment-content">
+   <div class="payment-header" id="header">
+  <span id="title">Payment Selection</span>
+  <span>⌄</span>
+</div>
+
+<!-- DROPDOWN -->
+<div class="dropdown" id="dropdown">
+  <div class="option" id="credit">Credit Card</div>
+  <div class="option">Debit Card</div>
+  <div class="option">Google Pay</div>
+  <div class="option">UPI</div>
+</div>
+
+<!-- CARD FORM -->
+<div class="card-form" id="cardForm">
+  <div class="row">
+    <div>
+      <label>Card Holder Name</label><br>
+      <input class="input" type="text">
+    </div>
+    <div>
+      <label>Card Number</label><br>
+      <input class="input" type="text">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Expiry Date</label><br>
+      <input class="input" type="text">
+    </div>
+    <div>
+      <label>CVV</label><br>
+      <input class="input" type="password">
+    </div>
+  </div>
+  <button class="proceed" id="proceedBtn">Proceed</button>
+</div>
+</div>
+  </div>
+</div>
+            
+
+<div class="success-text" id="successText">
+  <h2>Reservation Confirmed</h2>
+</div>
+
+<!-- SUCCESS IMAGE -->
+<div class="success-image" id="successImage">
+  <div class="check-circle">✓</div>
+  <h2>Reservation Confirmed</h2>
+  <p>Your table has been reserved.</p>
+  <p class="email">A confirmation email has been sent to:</p>
+  <strong class="strong">amjaann@gmail.com</strong>
+  <div class="img">
+    <img class="imag" src="mail.jpg" alt="Success">
+    </div>
+</div>
+           
+
+
+     <!-- Footer Links -->
+<footer class="footer">
+    <div class="footer-columns">
+
+        <div>
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Customer Reviews</a>
+            <a href="#">Add Your Restaurant</a>
+        </div>
+
+        <div>
+            <h4>Policy Info</h4>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Cookies Policy</a>
+            <a href="#">Cancellation Policy</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <div>
+            <h4>Cities</h4>
+            <a href="#">Chennai</a>
+            <a href="#">Bangalore</a>
+            <a href="#">Hyderabad</a>
+            <a href="#">Mumbai</a>
+        </div>
+
+        <div>
+            <h4>Help</h4>
+            <a href="#">Booking Status</a>
+            <a href="#">Add Restaurant</a>
+        </div>
+
+    </div>
+    <hr>
+    <div class="restaurants">
+        <p>Restaurant in Chennai</p>
+        <p>Restaurant in Bangalore</p>
+        <p>Restaurant in Hyderabad</p>
+        <p>Restaurant in Pune</p>
+        <p>Restaurant in Kolkata</p>
+        <p>Restaurant in Mumbai</p>
+    </div>
+</footer>
+
+<!-- Bottom Bar -->
+<div class="bottom-bar">
+    <p>© 2025 Book My Table.co.in. All rights reserved.</p>
+
+    <div class="social">
+        <img src="facebook.png" width="32px">
+        <img src="twitter.png" width="32px">
+        <img src="instagram.png" width="32px">
+    </div>
+
+    <div class="contact">
+        <p><i class="fa fa-phone"></i> (123) 8940-98549</p>
+        <p><i class="fa fa-envelope"></i> info@bookmytable.com</p>
+        <p><i class="fa fa-location-dot"></i> Chennai 54375387</p>
+        </div>
+</div>
+
+
+<script>
+  document.querySelectorAll(".heart").forEach(function (heart) {
+  heart.addEventListener("click", function () {
+    if (this.classList.contains("far")) {
+      // outline → filled
+      this.classList.remove("far");
+      this.classList.add("fas");
+    } else {
+      // filled → outline
+      this.classList.remove("fas");
+      this.classList.add("far");
+    }
+  });
+});
+</script>
+
+<script>
+  const header = document.getElementById("header");
+const dropdown = document.getElementById("dropdown");
+const credit = document.getElementById("credit");
+const cardForm = document.getElementById("cardForm");
+
+// Toggle dropdown
+header.onclick = () => {
+  dropdown.classList.toggle("show");
+};
+
+// Credit card click
+credit.onclick = () => {
+  dropdown.classList.remove("show");
+  cardForm.classList.add("show");
+  header.classList.add("hidden"); // hide header
+};
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+  const proceedBtn = document.getElementById("proceedBtn");
+  const paymentContainer = document.getElementById("paymentContainer");
+  const successText = document.getElementById("successText");
+  const successImage = document.getElementById("successImage");
+  
+
+  proceedBtn.addEventListener("click", () => {
+
+    // 1️⃣ Hide payment UI
+    paymentContainer.style.display = "none";
+
+    // 2️⃣ Show success text
+    successText.style.display = "block";
+
+    // 3️⃣ After 2s → swap to success image
+    setTimeout(() => {
+      successText.style.display = "none";
+      successImage.style.display = "block";
+    }, 2000);
+
+  });
+
+});
+</script> 
+
+
+
+
+
+</body>
+</html>

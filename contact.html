@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <title>Blogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+          * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+::-webkit-scrollbar{
+    display: none;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #F5EBDD;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: #B89C65;
+   
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 140px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    padding: 20px;
+    
+}
+.nav-links .active{
+    color: black;
+}
+
+/* Main Header */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: rgba(210,197,179,1);
+}
+
+.logo h2 {
+    color: #34302b;
+    font-size: 1.5rem;
+    margin-bottom: -7px;
+}
+strong{
+    color: #B89C65;
+    font-weight: 600;
+}
+
+.logo span {
+    font-size: 12px;
+    color: white;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    width: 60%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-box button {
+    padding: 10px 25px;
+    border: none;
+    background-color: white;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+}
+.icon-link {
+  text-decoration: none;    
+  color: #B89C65;            
+  font-size: 24px;
+}
+.icon {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  background-color: #d4c7b2; 
+  gap: 20px;
+}
+
+.icon i {
+  color: #B89C65; 
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+}
+.icon img{
+    margin-left: 30px;
+    width: 52px;
+    height: 52px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: 200px;
+    justify-content: center;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px;
+}
+
+.form-header h1 {
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: 3px;
+}
+.contact-form{
+    background-color: white;
+    border-radius: 30px;
+    margin-left: 30px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px; 
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+#message {
+    grid-column: span 2;
+    height: 150px;
+}
+
+label {
+    font-size: 14px;
+    margin: 20px;
+}
+
+input,
+input[type="email"],
+input[type="tel"],
+textarea {
+    padding: 10px 5px;
+    border: 1px solid #B89C65;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 300px;
+    margin-left: 30px;
+}
+
+
+.support-section {
+    margin-top: -110px;
+    position: relative;
+
+}
+
+.support-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-left: 30px;
+}
+
+.helpline-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-left: 30px;
+}
+
+.submit-container {
+    display: flex;
+}
+
+.submit-btn {
+    background-color: #B89C65;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    margin-left: 700px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+.image img{
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    object-position: center;
+    margin-bottom: 0px;
+    margin-top: 20px;
+}
+
+
+/* Heart Icon */
+.heart {
+  font-size: 24px;
+  color: #B89C65;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: transform 0.2s ease;
+}
+
+/* Footer */
+.footer {
+    background: #b69a5b;
+    padding: 30px 90px;
+    color: white;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-columns div {
+    min-width: 180px;
+}
+
+.footer h4 {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer a {
+    display: block;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 6px;
+    text-decoration: none;
+}
+hr{
+    margin-top: 30px;
+}
+
+.restaurants {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 70px;
+}
+
+/* Bottom Bar */
+.bottom-bar {
+    background: rgba(46, 46, 46, 1);
+    color: white;
+    display: absolute;
+    text-align: center;
+    padding: 30px;
+}
+
+.social img {
+    margin-top: 30px;
+    gap: 20px;
+}
+.contact i{
+    color: black;
+}
+.contact{
+    font-size: 13px;
+    text-align: justify;
+    margin-top: -90px;
+    margin-right: 20px;
+    justify-items: flex-end;
+}
+@media (max-width: 768px) {
+
+  /* NAVIGATION */
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* HEADER */
+  .main-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .logo h2 {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .logo span {
+    display: block;
+    text-align: center;
+  }
+
+  /* SEARCH BOX */
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .search-box button {
+    padding: 10px 18px;
+  }
+
+  /* ICON BAR */
+  .icon {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .icon i,
+  .icon img {
+    margin-left: 0;
+  }
+
+  /* FORM CONTAINER */
+  .form-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .contact-form {
+    margin-left: 0;
+    border-radius: 20px;
+  }
+
+  /* FORM HEADER */
+  .form-header {
+    flex-direction: column;
+    gap: 5px;
+    margin: 15px 0;
+  }
+
+  .form-header h1 {
+    font-size: 20px;
+  }
+
+  /* FORM GRID */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  #message {
+    grid-column: span 1;
+    height: 120px;
+  }
+
+  /* FORM INPUTS */
+  input,
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    width: 100%;
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  label {
+    margin: 10px 0;
+  }
+
+  /* SUPPORT SECTION */
+  .support-section {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .support-title,
+  .helpline-info {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  /* SUBMIT BUTTON */
+  .submit-container {
+    justify-content: center;
+  }
+
+  .submit-btn {
+    margin: 20px 0;
+    width: 100%;
+    font-size: 15px;
+  }
+
+  /* IMAGE */
+  .image img {
+    height: 250px;
+    margin-top: 10px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 30px 20px;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .footer h4 {
+    font-size: 1rem;
+  }
+
+  .footer a {
+    font-size: 13px;
+  }
+
+  /* RESTAURANTS LIST */
+  .restaurants {
+    grid-template-columns: 1fr;
+    font-size: 12px;
+  }
+
+  /* CONTACT */
+  .contact {
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    padding: 20px;
+    font-size: 13px;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+<header class="top-bar">
+    <nav class="nav-links">
+        <a href="registration.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="blogs.html">Blog</a>
+        <a href="aboutus.html">About us</a>
+        <a href="contact.html" class="active">Contact us</a>
+        <a href="help.html">Help</a>
+    </nav>
+
+<!-- Main Header -->
+<section class="main-header">
+    <div class="logo">
+        <h2><strong>Book</strong>mytable</h2>
+        <span>Never wait for your meal</span>
+    </div>
+   <div class="search-box">
+        <input type="text" placeholder="Search">
+        <button><img src="search.png" width="24px"> </button>
+    </div>
+    <div class="icon">
+    <i style='font-size:24px ; color: #B89C65;' class='far' >&#xf0f3;</i>
+    <i class='fas'><a href="contact.html" class="icon-link">&#xf590;</a></i>
+    <a href="wishlist.html" class="icon-link"><i class="heart far fa-heart"></i></a>
+    <img src="loginicon.jpg" alt="icon">
+    </div>
+</section>
+</header>
+
+
+     <div class="form-container">
+        <header class="form-header">
+            <h1>Contact Us</h1>
+            <span><i style='font-size:24px' class='fas'>&#xf590;</i></span> 
+        </header>
+
+        <form action="#" method="POST" class="contact-form">
+            <div class="form-grid">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <!-- Email ID Field -->
+                <div class="form-group">
+                    <label for="email">Email id</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <!-- Mobile Number Field -->
+                <div class="form-group">
+                    <label for="mobile">Mobile number</label>
+                    <input type="tel" id="mobile" name="mobile" required>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">Message for Query</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Customer Support Section -->
+            <div class="support-section">
+                <p class="support-title">Customer Support</p>
+                <div class="helpline-info">
+                    <!-- Optional phone icon: &#9742; -->
+                    <span class="phone-icon"><i class="fa fa-phone"></i></span> 
+                    <span>Helpline Number : +91 98765 43210</span>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+        
+    </div>
+    <div class=image>
+        <img src="contact.jpg" alt="contact">
+        </div>
+    
+
+
+
+    <!-- Footer Links -->
+<footer class="footer">
+    <div class="footer-columns">
+
+        <div>
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Customer Reviews</a>
+            <a href="#">Add Your Restaurant</a>
+        </div>
+
+        <div>
+            <h4>Policy Info</h4>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Cookies Policy</a>
+            <a href="#">Cancellation Policy</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <div>
+            <h4>Cities</h4>
+            <a href="#">Chennai</a>
+            <a href="#">Bangalore</a>
+            <a href="#">Hyderabad</a>
+            <a href="#">Mumbai</a>
+        </div>
+
+        <div>
+            <h4>Help</h4>
+            <a href="#">Booking Status</a>
+            <a href="#">Add Restaurant</a>
+        </div>
+
+    </div>
+    <hr>
+    <div class="restaurants">
+        <p>Restaurant in Chennai</p>
+        <p>Restaurant in Bangalore</p>
+        <p>Restaurant in Hyderabad</p>
+        <p>Restaurant in Pune</p>
+        <p>Restaurant in Kolkata</p>
+        <p>Restaurant in Mumbai</p>
+    </div>
+</footer>
+
+<!-- Bottom Bar -->
+<div class="bottom-bar">
+    <p>© 2025 Book My Table.co.in. All rights reserved.</p>
+
+    <div class="social">
+        <img src="facebook.png" width="32px">
+        <img src="twitter.png" width="32px">
+        <img src="instagram.png" width="32px">
+    </div>
+
+    <div class="contact">
+        <p><i class="fa fa-phone"></i> (123) 8940-98549</p>
+        <p><i class="fa fa-envelope"></i> info@bookmytable.com</p>
+        <p><i class="fa fa-location-dot"></i> Chennai 54375387</p>
+        </div>
+</div>
+
+
+<script>
+  document.querySelectorAll(".heart").forEach(function (heart) {
+  heart.addEventListener("click", function () {
+    if (this.classList.contains("far")) {
+      // outline → filled
+      this.classList.remove("far");
+      this.classList.add("fas");
+    } else {
+      // filled → outline
+      this.classList.remove("fas");
+      this.classList.add("far");
+    }
+  });
+});
+
+</script>
+
+    
+</body>
+</html>
